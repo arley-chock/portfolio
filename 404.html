@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página não encontrada · Arley do Nascimento</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a10;
+      --text: #f5efe4;
+      --muted: #bdb6ab;
+      --red: #d03a2f;
+      --red-soft: #f2a99f;
+      --line: #3a3140;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Chuva e linhas de VHS */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px),
+        radial-gradient(700px 420px at 50% 0%, rgba(208, 58, 47, 0.22), transparent 70%);
+    }
+
+    main { position: relative; max-width: 560px; }
+
+    .code {
+      font-family: 'Fira Code', ui-monospace, monospace;
+      font-size: clamp(5rem, 22vw, 9rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--red);
+      text-shadow: 3px 0 rgba(34, 211, 238, 0.45), -3px 0 rgba(208, 58, 47, 0.6);
+      animation: glitch 3.2s infinite steps(1);
+    }
+
+    @keyframes glitch {
+      0%, 92%, 100% { transform: none; }
+      93% { transform: translate(-3px, 1px) skewX(-6deg); }
+      95% { transform: translate(3px, -1px) skewX(4deg); }
+      97% { transform: translate(-1px, 0); }
+    }
+
+    .label {
+      margin-top: 12px;
+      font-family: 'Fira Code', ui-monospace, monospace;
+      font-size: 0.85rem;
+      color: var(--red-soft);
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    p.lead {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .latin {
+      margin-top: 18px;
+      font-style: italic;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.7rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: var(--red); }
+
+    .btn-primary { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-primary:hover { background: #b32d23; }
+
+    .btn:focus-visible { outline: 2px solid var(--red-soft); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .code { animation: none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <p class="label">// página não encontrada</p>
+    <h1>Você se perdeu em Harrison.</h1>
+    <p class="lead">A página que você procura afundou no Budd Lake. Talvez o link esteja errado, ou ela nunca tenha existido.</p>
+    <p class="latin">unus multorum, tot mortes</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Voltar ao início</a>
+      <a class="btn" href="https://the-darkness-hour-web.vercel.app" target="_blank" rel="noopener">Jogar The Darkness Hour</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,208 +1,151 @@
+const root = document.documentElement;
 const navbar = document.querySelector('.navbar');
-const mobileNavbar = document.querySelector('.navbar__mobile');
-const button = document.querySelector('.burguer');
-const mobileLinks = document.querySelector('.mobile__links');
-const sections = document.querySelectorAll('section');
-const header = document.querySelector('#header');
-const skillsItems = document.querySelectorAll('.skills__item');
-const projectCards = document.querySelectorAll('.projects li');
-const techItems = document.querySelectorAll('.ultech li');
+const navLinks = document.querySelector('.navbar__links');
+const menuToggle = document.querySelector('.menu-toggle');
+const themeToggle = document.querySelector('.theme-toggle');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-button.addEventListener('click', function () {
-  mobileNavbar.classList.toggle('active');
-});
-
-// Navbar scroll effect
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 0) {
-    navbar.classList.add('active');
-  } else {
-    navbar.classList.remove('active');
+/* ---------- Tema claro/escuro ---------- */
+function setTheme(theme, persist) {
+  root.setAttribute('data-theme', theme);
+  if (persist) {
+    try { localStorage.setItem('theme', theme); } catch (e) { /* armazenamento indisponível */ }
   }
+}
+
+themeToggle.addEventListener('click', () => {
+  setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
 });
 
-// Menu mobile
-button.addEventListener('click', () => {
-  mobileLinks.classList.toggle('active');
-  button.classList.toggle('active');
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (err) { /* ignora */ }
+  if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
 });
 
-// Fechar menu mobile ao clicar em um link
-document.querySelectorAll('.mobile__links a').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileLinks.classList.remove('active');
-    button.classList.remove('active');
+/* ---------- Menu mobile ---------- */
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  menuToggle.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+}
+
+menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', (e) => {
+  if (navLinks.classList.contains('open') && !navbar.contains(e.target)) setMenu(false);
+});
+
+/* ---------- Borda da navbar ao rolar ---------- */
+const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- Link ativo conforme a seção visível ---------- */
+const menuAnchors = [...navLinks.querySelectorAll('a')];
+// O hero também é observado: no topo da página nenhum link fica ativo
+const tracked = ['#header', ...menuAnchors.map((a) => a.getAttribute('href'))]
+  .map((sel) => document.querySelector(sel))
+  .filter(Boolean);
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const id = `#${entry.target.id}`;
+    menuAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
   });
-});
+}, { rootMargin: '-45% 0px -50% 0px' });
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    const headerOffset = 80;
-    const elementPosition = target.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+tracked.forEach((section) => sectionObserver.observe(section));
 
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: 'smooth'
+/* ---------- Animação de entrada ---------- */
+const revealItems = document.querySelectorAll('.reveal');
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  revealItems.forEach((el) => el.classList.add('visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
     });
-  });
-});
-
-// Intersection Observer for animations
-const observerOptions = {
-  root: null,
-  rootMargin: '0px',
-  threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('fade-in');
-      observer.unobserve(entry.target);
-    }
-  });
-}, observerOptions);
-
-// Observe all sections
-document.querySelectorAll('section').forEach(section => {
-  observer.observe(section);
-});
-
-// Dark mode
-const darkModeToggle = document.querySelector('.dark-mode-toggle');
-const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-// Check for saved user preference
-const currentTheme = localStorage.getItem('theme');
-if (currentTheme === 'dark') {
-  document.body.classList.add('dark-mode');
-  darkModeToggle.innerHTML = '☀️';
-} else if (currentTheme === 'light') {
-  document.body.classList.remove('dark-mode');
-  darkModeToggle.innerHTML = '🌙';
-} else if (prefersDarkScheme.matches) {
-  document.body.classList.add('dark-mode');
-  darkModeToggle.innerHTML = '☀️';
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealItems.forEach((el) => revealObserver.observe(el));
 }
 
-// Toggle dark mode
-darkModeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('dark-mode');
-  const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-  localStorage.setItem('theme', theme);
-  darkModeToggle.innerHTML = theme === 'dark' ? '☀️' : '🌙';
-});
+/* ---------- Texto digitado no hero ---------- */
+const typedEl = document.querySelector('.typed');
+const phrases = [
+  'Full-stack que ama design',
+  'React · Next.js · React Native',
+  'ASP.NET & C# no back-end',
+  'Sempre aprendendo, sempre construindo',
+];
 
-// Listen for system theme changes
-prefersDarkScheme.addEventListener('change', (e) => {
-  if (!localStorage.getItem('theme')) {
-    if (e.matches) {
-      document.body.classList.add('dark-mode');
-      darkModeToggle.innerHTML = '☀️';
-    } else {
-      document.body.classList.remove('dark-mode');
-      darkModeToggle.innerHTML = '🌙';
+if (typedEl && !reduceMotion) {
+  let phrase = 0;
+  let char = phrases[0].length;
+  let deleting = true;
+
+  const tick = () => {
+    const current = phrases[phrase];
+    char += deleting ? -1 : 1;
+    typedEl.textContent = current.slice(0, char);
+
+    let delay = deleting ? 35 : 70;
+    if (!deleting && char === current.length) {
+      deleting = true;
+      delay = 2200;
+    } else if (deleting && char === 0) {
+      deleting = false;
+      phrase = (phrase + 1) % phrases.length;
+      delay = 400;
     }
-  }
-});
+    setTimeout(tick, delay);
+  };
 
-// Form validation
-const form = document.querySelector('form');
-if (form) {
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    // Add your form validation logic here
+  setTimeout(tick, 2200);
+}
+
+/* ---------- Números ao vivo do GitHub (com valores do HTML como reserva) ---------- */
+const GH_CACHE_KEY = 'gh-stats';
+const GH_CACHE_TTL = 6 * 60 * 60 * 1000; // 6 horas: poupa o limite de 60 req/h da API
+
+function showGithubStats(values) {
+  document.querySelectorAll('[data-gh]').forEach((el) => {
+    const v = values[el.dataset.gh];
+    if (typeof v === 'number' && !Number.isNaN(v)) el.textContent = v;
   });
 }
 
-// Animação de digitação no header
-const typedText = document.querySelector('.header__left h1');
-const text = typedText.textContent;
-typedText.textContent = '';
-
-let i = 0;
-function typeWriter() {
-  if (i < text.length) {
-    typedText.textContent += text.charAt(i);
-    i++;
-    setTimeout(typeWriter, 50);
-  }
-}
-
-// Iniciar animação quando o header estiver visível
-const headerObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      typeWriter();
-      headerObserver.unobserve(entry.target);
+(function loadGithubStats() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || 'null');
+    if (cached && Date.now() - cached.at < GH_CACHE_TTL) {
+      showGithubStats(cached.values);
+      return;
     }
-  });
-}, { threshold: 0.5 });
+  } catch (e) { /* sem cache */ }
 
-headerObserver.observe(header);
+  fetch('https://api.github.com/users/arley-chock')
+    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+    .then((user) => {
+      const values = {
+        public_repos: user.public_repos,
+        followers: user.followers,
+        years: user.created_at
+          ? Math.floor((Date.now() - new Date(user.created_at).getTime()) / (365.25 * 24 * 60 * 60 * 1000))
+          : null,
+      };
+      showGithubStats(values);
+      try { localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ at: Date.now(), values })); } catch (e) { /* ignora */ }
+    })
+    .catch(() => { /* mantém os números estáticos do HTML */ });
+})();
 
-// Animação de hover para cards de habilidades
-skillsItems.forEach(item => {
-  item.addEventListener('mouseenter', () => {
-    item.style.transform = 'translateY(-10px)';
-    item.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
-  });
-
-  item.addEventListener('mouseleave', () => {
-    item.style.transform = 'translateY(0)';
-    item.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
-  });
-});
-
-// Animação de hover para cards de projetos
-projectCards.forEach(card => {
-  card.addEventListener('mouseenter', () => {
-    card.style.transform = 'translateY(-10px)';
-    card.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'translateY(0)';
-    card.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
-  });
-});
-
-// Animação de hover para tecnologias
-techItems.forEach(item => {
-  item.addEventListener('mouseenter', () => {
-    item.style.transform = 'scale(1.1)';
-    item.style.transition = 'transform 0.3s ease';
-  });
-
-  item.addEventListener('mouseleave', () => {
-    item.style.transform = 'scale(1)';
-  });
-});
-
-// Adicionar classe active ao link do menu correspondente à seção atual
-const menuLinks = document.querySelectorAll('.navbar__links a, .mobile__links a');
-const sectionsWithOffset = document.querySelectorAll('section, header');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  
-  sectionsWithOffset.forEach(section => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
-    
-    if (window.pageYOffset >= sectionTop - 200) {
-      current = section.getAttribute('id');
-    }
-  });
-
-  menuLinks.forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === `#${current}`) {
-      link.classList.add('active');
-    }
-  });
-});
+/* ---------- Ano no rodapé ---------- */
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();

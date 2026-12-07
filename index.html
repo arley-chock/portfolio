@@ -1,130 +1,231 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Arley Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arley do Nascimento · Desenvolvedor Full-Stack</title>
+  <meta name="description" content="Portfólio de Arley do Nascimento, desenvolvedor full-stack que vive onde o design encontra o código. React, Next.js, ASP.NET/C#, Node.js e Python." />
+  <meta name="theme-color" content="#5e3bee" />
 
-  <!-- Fonte e ícones -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arley do Nascimento · Desenvolvedor Full-Stack" />
+  <meta property="og:description" content="Design & código: produtos web com React, Next.js, ASP.NET/C# e Node.js, e a visual novel de horror The Darkness Hour." />
+  <meta property="og:url" content="https://itsarley.vercel.app" />
+  <meta property="og:image" content="https://itsarley.vercel.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arley do Nascimento, desenvolvedor Full-Stack" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- CSS unificado -->
-  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Aplica o tema salvo antes da pintura, para não piscar -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <!-- Fontes e ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Navbar fixa -->
-  <nav class="navbar">
-    <div class="navbar__content max-width">
-      <a href="#header"><img src="assets/logo.png" alt="Logo" class="logo"/></a>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-      <ul class="navbar__links">
-        <li><a href="#header">Início</a></li>
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Principal">
+    <div class="navbar__content max-width">
+      <a href="#header" class="navbar__brand" aria-label="Início">
+        <img src="assets/logo.png" alt="" class="logo" width="40" height="40" />
+        <span>arley<span class="accent">.dev</span></span>
+      </a>
+
+      <ul class="navbar__links" id="nav-links">
         <li><a href="#about">Sobre</a></li>
-        <li><a href="#skills">Habilidades</a></li>
+        <li><a href="#skills">O que faço</a></li>
         <li><a href="#exp">Experiência</a></li>
         <li><a href="#projects">Projetos</a></li>
         <li><a href="#contact">Contato</a></li>
       </ul>
 
-      <!-- Toggle Dark Mode -->
-      <button class="dark-mode-toggle" aria-label="Modo Escuro">🌙</button>
-
-      <!-- Menu Mobile -->
-      <div class="navbar__mobile">
-        <img src="assets/menu.svg" alt="Menu" class="burguer"/>
-        <ul class="mobile__links">
-          <li><a href="#header">Início</a></li>
-          <li><a href="#about">Sobre</a></li>
-          <li><a href="#skills">Habilidades</a></li>
-          <li><a href="#exp">Experiência</a></li>
-          <li><a href="#projects">Projetos</a></li>
-          <li><a href="#contact">Contato</a></li>
-        </ul>
+      <div class="navbar__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+          <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </nav>
 
-  <main>
-    <!-- Header -->
+  <main id="main">
+    <!-- Hero -->
     <header id="header" class="header max-width">
       <div class="header__left">
-        <h1>Olá! Sou Arley do Nascimento, Desenvolvedor e Analista Fullstack</h1>
-        <p>
-          É um prazer conhecê-lo! Meu nome é Arley, curso Sistemas de Informação e minha paixão por tecnologia me impulsiona a sempre buscar melhorias.
+        <a href="#featured" class="release-badge">
+          <span class="release-badge__tag">Novo</span>
+          The Darkness Hour já está no ar
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+
+        <h1>Olá! Sou <span class="highlight">Arley do Nascimento</span>, desenvolvedor Full-Stack.</h1>
+
+        <p class="typed-line" aria-label="Full-stack que ama design. React, Next.js e React Native. ASP.NET e C# no back-end. Sempre aprendendo, sempre construindo.">
+          <span class="typed-prompt" aria-hidden="true">&gt;</span>
+          <span class="typed" aria-hidden="true">Full-stack que ama design</span><span class="caret" aria-hidden="true"></span>
         </p>
-        <a href="#about" class="btn btn-primary">Saiba Mais!</a>
+
+        <p class="header__intro">
+          Vivo onde o design encontra o código. Crio produtos web com React e Next.js, apoiados por APIs em ASP.NET/C# e Node.js, e de vez em quando um jogo de terror.
+        </p>
+
+        <div class="header__cta">
+          <a href="#projects" class="btn btn-primary">Ver projetos <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <a href="https://github.com/arley-chock" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/arley-do-nascimento-vinagre/" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
       </div>
+
       <div class="header__right">
         <div class="header__image">
-          <img src="assets/download20240801000817.png" alt="Arley do Nascimento" class="lucas"/>
-          <img src="assets/abstract.svg" alt="Background" class="background"/>
+          <img src="assets/abstract.svg" alt="" class="background" aria-hidden="true" />
+          <img src="assets/download20240801000817.png" alt="Avatar em pixel art de Arley do Nascimento" class="avatar" width="600" height="600" />
         </div>
       </div>
     </header>
 
     <!-- Sobre -->
-    <section id="about" class="about max-width">
+    <section id="about" class="about max-width reveal">
       <div class="about__left">
+        <p class="eyebrow">// sobre</p>
         <h2 class="secondary-title">Quem sou eu?</h2>
         <p class="about-text">
-          Sou apaixonado por tecnologia, criatividade e desafios. Desde pequeno, sempre fui curioso e gostei de entender como as coisas funcionam. Hoje, aplico essa curiosidade no desenvolvimento de soluções digitais, buscando sempre aprender algo novo e entregar o melhor resultado possível. Acredito que a tecnologia é uma ponte para transformar ideias em realidade e adoro colaborar em projetos que impactam positivamente a vida das pessoas.
+          Sou desenvolvedor full-stack e estudante de Sistemas de Informação. Desde pequeno sempre fui curioso para entender como as coisas funcionam, e hoje uso essa curiosidade para criar soluções digitais, do protótipo no Figma até a API e o deploy.
         </p>
-        <p>Conecte-se comigo nas redes sociais e saiba mais sobre meu trabalho:</p>
-        <ul class="social-links">
-          <li><a href="https://www.instagram.com/ar.ley_cb/"><img src="assets/instagram.svg" alt="Instagram"/></a></li>
-          <li><a href="https://www.linkedin.com/in/arley-do-nascimento-vinagre/"><img src="assets/linkedin.svg" alt="LinkedIn"/></a></li>
+        <p class="about-text">
+          Gosto de projetos que juntam tecnologia e criatividade, como sistemas de reserva, lojas, apps de estudo e até uma visual novel de horror. Acredito que a tecnologia é uma ponte para transformar ideias em realidade, e estou sempre aprendendo, construindo e compartilhando o que descubro.
+        </p>
+
+        <ul class="facts">
+          <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Formação</strong>Sistemas de Informação, UNIFACS</span></li>
+          <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>Foco</strong>Full-stack, front-end e UI</span></li>
+          <li><i class="fa-brands fa-twitch" aria-hidden="true"></i><span><strong>Fora do código</strong>Lives na Twitch como choquitobolado</span></li>
+        </ul>
+
+        <ul class="social-links" aria-label="Redes sociais">
+          <li><a href="https://github.com/arley-chock" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/arley-do-nascimento-vinagre/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+          <li><a href="https://www.instagram.com/ar.ley_cb/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+          <li><a href="https://www.twitch.tv/choquitobolado" target="_blank" rel="noopener" aria-label="Twitch"><i class="fa-brands fa-twitch"></i></a></li>
         </ul>
       </div>
+
       <div class="about__right">
-        <h3 class="tertiary-title mb-m">Fullstack apaixonado por tecnologia e soluções criativas</h3>
-        <p>Sou desenvolvedor fullstack, escrevo textos e faço apps; mesmo com desafios de aprendizado, sempre entrego meu melhor.</p>
-        <p>Tenho boas experiências com:</p>
-        <ul class="ultech">
-          <li><img src="assets/logostech/react.svg" alt="React"/><p>React</p></li>
-          <li><img src="assets/logostech/asp.png" alt="ASP.NET"/><p>ASP.NET</p></li>
-          <li><img src="assets/logostech/boot.svg" alt="Bootstrap"/><p>Bootstrap</p></li>
-          <li><img src="assets/logostech/Vue.svg" alt="Vue"/><p>Vue</p></li>
-          <li><img src="assets/logostech/html5.svg" alt="HTML5"/><p>HTML5</p></li>
-          <li><img src="assets/logostech/Js.svg" alt="JavaScript"/><p>JavaScript</p></li>
-          <li><img src="assets/logostech/tail.svg" alt="Tailwind"/><p>Tailwind</p></li>
-          <li><img src="assets/logostech/ts.svg" alt="TypeScript"/><p>TypeScript</p></li>
-          <li><img src="assets/logostech/css3.svg" alt="CSS3"/><p>CSS3</p></li>
-          <li><img src="assets/logostech/sql.png" alt="SQL"/><p>SQL</p></li>
-          <li><img src="assets/logostech/svelt.png" alt="Svelte"/><p>Svelte</p></li>
-          <li><img src="assets/logostech/node.png" alt="Node.js"/><p>Node.js</p></li>
-        </ul>
+        <h3 class="tertiary-title">Minha stack</h3>
+
+        <div class="stack-group">
+          <h4>Front-end</h4>
+          <ul class="stack">
+            <li><img src="assets/stack/react.svg" alt="" width="40" height="40" /><span>React</span></li>
+            <li><img src="assets/stack/nextjs.svg" alt="" width="40" height="40" /><span>Next.js</span></li>
+            <li><img src="assets/stack/vue.svg" alt="" width="40" height="40" /><span>Vue</span></li>
+            <li><img src="assets/stack/svelte.svg" alt="" width="40" height="40" /><span>Svelte</span></li>
+            <li><img src="assets/stack/ts.svg" alt="" width="40" height="40" /><span>TypeScript</span></li>
+            <li><img src="assets/stack/js.svg" alt="" width="40" height="40" /><span>JavaScript</span></li>
+            <li><img src="assets/stack/html.svg" alt="" width="40" height="40" /><span>HTML</span></li>
+            <li><img src="assets/stack/css.svg" alt="" width="40" height="40" /><span>CSS</span></li>
+            <li><img src="assets/stack/sass.svg" alt="" width="40" height="40" /><span>Sass</span></li>
+            <li><img src="assets/stack/tailwind.svg" alt="" width="40" height="40" /><span>Tailwind</span></li>
+            <li><img src="assets/stack/bootstrap.svg" alt="" width="40" height="40" /><span>Bootstrap</span></li>
+            <li><img src="assets/stack/vite.svg" alt="" width="40" height="40" /><span>Vite</span></li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h4>Back-end</h4>
+          <ul class="stack">
+            <li><img src="assets/stack/dotnet.svg" alt="" width="40" height="40" /><span>ASP.NET</span></li>
+            <li><img src="assets/stack/cs.svg" alt="" width="40" height="40" /><span>C#</span></li>
+            <li><img src="assets/stack/nodejs.svg" alt="" width="40" height="40" /><span>Node.js</span></li>
+            <li><img src="assets/stack/express.svg" alt="" width="40" height="40" /><span>Express</span></li>
+            <li><img src="assets/stack/python.svg" alt="" width="40" height="40" /><span>Python</span></li>
+            <li><img src="assets/stack/prisma.svg" alt="" width="40" height="40" /><span>Prisma</span></li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h4>Bancos de dados</h4>
+          <ul class="stack">
+            <li><img src="assets/stack/postgres.svg" alt="" width="40" height="40" /><span>PostgreSQL</span></li>
+            <li><img src="assets/stack/mysql.svg" alt="" width="40" height="40" /><span>MySQL</span></li>
+            <li><img src="assets/stack/supabase.svg" alt="" width="40" height="40" /><span>Supabase</span></li>
+            <li><img src="assets/stack/oracle.svg" alt="" width="40" height="40" /><span>Oracle</span></li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h4>Cloud e ferramentas</h4>
+          <ul class="stack">
+            <li><img src="assets/stack/aws.svg" alt="" width="40" height="40" /><span>AWS</span></li>
+            <li><img src="assets/stack/docker.svg" alt="" width="40" height="40" /><span>Docker</span></li>
+            <li><img src="assets/stack/vercel.svg" alt="" width="40" height="40" /><span>Vercel</span></li>
+            <li><img src="assets/stack/git.svg" alt="" width="40" height="40" /><span>Git</span></li>
+            <li><img src="assets/stack/github.svg" alt="" width="40" height="40" /><span>GitHub</span></li>
+            <li><img src="assets/stack/figma.svg" alt="" width="40" height="40" /><span>Figma</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- Habilidades -->
+    <!-- O que faço -->
     <section id="skills" class="skills">
-      <div class="skills__content max-width">
-        <h2 class="tertiary-title">Minhas habilidades</h2>
-        <p class="description">Ferramentas e conhecimentos que me permitem criar soluções criativas e funcionais.</p>
+      <div class="skills__content max-width reveal">
+        <p class="eyebrow">// o que faço</p>
+        <h2 class="secondary-title">Minhas habilidades</h2>
+        <p class="description">Ferramentas e conhecimentos que me permitem criar soluções criativas e funcionais, de ponta a ponta.</p>
         <ul>
           <li class="skills__item">
-            <div class="image-container"><img src="assets/iconmonstr-laptop-5.svg" alt="Web"/></div>
-            <h3>Desenvolvimento Web e Software</h3>
-            <p>Fullstack com foco em tecnologias modernas.</p>
+            <div class="skills__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <h3>Front-end</h3>
+            <p>Interfaces responsivas com React, Next.js, Svelte e Vue, tipadas com TypeScript.</p>
           </li>
           <li class="skills__item">
-            <div class="image-container"><img src="assets/iconmonstr-star-2.svg" alt="Design"/></div>
-            <h3>Web Design</h3>
-            <p>Layouts modernos e responsivos.</p>
+            <div class="skills__icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+            <h3>Back-end e APIs</h3>
+            <p>APIs em ASP.NET/C# e Node.js/Express, com Prisma, autenticação e bancos SQL.</p>
           </li>
           <li class="skills__item">
-            <div class="image-container"><img src="assets/iconmonstr-smartphone-14.svg" alt="UX/UI"/></div>
+            <div class="skills__icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></div>
             <h3>UX/UI Design</h3>
-            <p>Interfaces atraentes e intuitivas.</p>
+            <p>Do Figma ao código: layouts modernos, atraentes e intuitivos.</p>
           </li>
           <li class="skills__item">
-            <div class="image-container"><img src="assets/iconmonstr-script-5.svg" alt="Docs"/></div>
+            <div class="skills__icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+            <h3>Dados e automação</h3>
+            <p>Análise de dados em Python com pandas e Plotly, dashboards em Streamlit e automação de planilhas.</p>
+          </li>
+          <li class="skills__item">
+            <div class="skills__icon"><i class="fa-solid fa-ghost" aria-hidden="true"></i></div>
+            <h3>Jogos e narrativa</h3>
+            <p>Visual novels em Ren'Py com sistemas de escolhas, combate por turnos e vários finais.</p>
+          </li>
+          <li class="skills__item">
+            <div class="skills__icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
             <h3>Documentação</h3>
-            <p>Documentação clara para clientes.</p>
+            <p>READMEs e documentação clara, para clientes e para quem vai manter o código.</p>
           </li>
         </ul>
       </div>
@@ -132,102 +233,371 @@
 
     <!-- Experiência -->
     <section id="exp" class="exp">
-      <div class="exp__content max-width">
-        <h2 class="secondary-title">Experiências de trabalho</h2>
-        <p>Projetos e estágios que marcaram minha jornada.</p>
-        <ul>
-          <li>
-            <div class="image"><img src="assets/twitter_400x400.jpg" alt="CREMEB"/></div>
-            <div class="exp__info">
+      <div class="exp__content max-width reveal">
+        <p class="eyebrow">// trajetória</p>
+        <h2 class="secondary-title">Experiência e formação</h2>
+        <p class="description">Estágios e estudos que marcaram minha jornada.</p>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <div class="timeline__logo timeline__logo--img"><img src="assets/twitter_400x400.jpg" alt="Logo do CREMEB" /></div>
+            <div class="timeline__body">
+              <p class="timeline__kind">Estágio · Desenvolvimento</p>
               <h3>CREMEB</h3>
-              <p>Estágio em ASP.NET, C#, .NET Core, Blazor e DDD. Transformei conceitos do Figma em designs funcionais.</p>
+              <p class="timeline__org">Conselho Regional de Medicina do Estado da Bahia</p>
+              <p>Desenvolvimento com ASP.NET, C#, .NET Core e Blazor, seguindo Domain-Driven Design. Transformei protótipos do Figma em interfaces funcionais.</p>
+              <div class="tags">
+                <span class="tech-tag">ASP.NET</span>
+                <span class="tech-tag">C#</span>
+                <span class="tech-tag">.NET Core</span>
+                <span class="tech-tag">Blazor</span>
+                <span class="tech-tag">DDD</span>
+                <span class="tech-tag">Figma</span>
+              </div>
             </div>
           </li>
-          <li>
-            <div class="image"><img src="assets/escaladaonline_logo.png" alt="Escalada Online"/></div>
-            <div class="exp__info">
+          <li class="timeline__item">
+            <div class="timeline__logo" aria-hidden="true">EO</div>
+            <div class="timeline__body">
+              <p class="timeline__kind">Desenvolvimento web</p>
               <h3>Escalada Online</h3>
               <p>Desenvolvimento de interfaces modernas em ASP.NET, C# e JavaScript.</p>
+              <div class="tags">
+                <span class="tech-tag">ASP.NET</span>
+                <span class="tech-tag">C#</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
             </div>
           </li>
-        </ul>
+          <li class="timeline__item">
+            <div class="timeline__logo" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="timeline__body">
+              <p class="timeline__kind">Graduação</p>
+              <h3>Sistemas de Informação</h3>
+              <p class="timeline__org">UNIFACS</p>
+              <p>Projetos acadêmicos (A3) em desenvolvimento web, análise de dados e big data, como o WorkLab, a GameStore Digital e a análise de cancelamentos de navios.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Projetos -->
     <section id="projects" class="projects max-width">
-      <div class="projects__content">
-        <h2 class="secondary-title">Projetos em Destaque</h2>
-        <p>Ideias e implementações para inspirar.</p>
+      <div class="projects__content reveal">
+        <p class="eyebrow">// projetos</p>
+        <h2 class="secondary-title">Projetos em destaque</h2>
+        <p class="description">Ideias e implementações para inspirar. Tudo com código aberto no GitHub.</p>
       </div>
-      <ul>
-        <li>
-          <div class="image"><img src="assets/blue-fire-calatop-blue-fire.gif" alt="AnAo"/></div>
-          <div class="projects__info">
-            <h3>A Nightmare After Opera</h3>
-            <p>Site em HTML5, CSS3 e JS puro.</p>
+
+      <!-- Destaque -->
+      <article id="featured" class="featured reveal">
+        <a class="featured__image" href="https://the-darkness-hour-web.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/darkness-hour.jpg" alt="" width="1280" height="420" loading="lazy" />
+        </a>
+        <div class="featured__body">
+          <div class="featured__text">
+            <p class="featured__label"><i class="fa-solid fa-star" aria-hidden="true"></i> Lançamento mais recente</p>
+            <h3>The Darkness Hour</h3>
+            <p>
+              Visual novel de horror sobrenatural feita em Ren'Py 8. Harrison, Michigan, 1990: cinco adolescentes da detenção, uma carta em latim que pega fogo sozinha e a coisa que dorme no fundo do Budd Lake.
+            </p>
+            <ul class="featured__list">
+              <li>Cinco protagonistas jogáveis</li>
+              <li>Testes de perícia com moedas romanas</li>
+              <li>Combate por turnos</li>
+              <li>Mapa clicável de Harrison</li>
+              <li>Três finais e cerca de 980 blocos de diálogo</li>
+              <li>1h30 a 2h de jogo, em português</li>
+            </ul>
+          </div>
+          <div class="featured__side">
             <div class="project-links">
-              <a href="https://arley-chock.github.io/a-nightmare-after-opera/">Visualizar projeto &rarr;</a>
-              <a href="https://github.com/arley-chock/a-nightmare-after-opera">Ver no GitHub <i class="fab fa-github"></i></a>
+              <a href="https://the-darkness-hour-web.vercel.app" class="btn btn-primary" target="_blank" rel="noopener"><i class="fa-solid fa-play" aria-hidden="true"></i> Jogar no navegador</a>
+              <a href="https://github.com/arley-chock/the-darkness-hour" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
             </div>
-            <div class="project-tech">
+            <div class="tags">
+              <span class="tech-tag">Ren'Py 8</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Pixel art</span>
+              <span class="tech-tag">Game design</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <ul class="projects__grid">
+        <!-- WorkLab -->
+        <li class="project-card reveal">
+          <div class="project-card__image">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de um calendário de reservas">
+              <defs>
+                <linearGradient id="wl-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#312e81" />
+                  <stop offset="1" stop-color="#4f46e5" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="225" fill="url(#wl-bg)" />
+              <g transform="translate(40 40)" fill="#ffffff">
+                <g opacity="0.12">
+                  <rect x="0" y="0" width="34" height="26" rx="5" /><rect x="40" y="0" width="34" height="26" rx="5" /><rect x="80" y="0" width="34" height="26" rx="5" /><rect x="120" y="0" width="34" height="26" rx="5" /><rect x="160" y="0" width="34" height="26" rx="5" /><rect x="200" y="0" width="34" height="26" rx="5" /><rect x="240" y="0" width="34" height="26" rx="5" />
+                  <rect x="0" y="34" width="34" height="26" rx="5" /><rect x="80" y="34" width="34" height="26" rx="5" /><rect x="120" y="34" width="34" height="26" rx="5" /><rect x="200" y="34" width="34" height="26" rx="5" /><rect x="240" y="34" width="34" height="26" rx="5" />
+                  <rect x="0" y="68" width="34" height="26" rx="5" /><rect x="40" y="68" width="34" height="26" rx="5" /><rect x="120" y="68" width="34" height="26" rx="5" /><rect x="160" y="68" width="34" height="26" rx="5" /><rect x="240" y="68" width="34" height="26" rx="5" />
+                  <rect x="0" y="102" width="34" height="26" rx="5" /><rect x="40" y="102" width="34" height="26" rx="5" /><rect x="80" y="102" width="34" height="26" rx="5" /><rect x="160" y="102" width="34" height="26" rx="5" /><rect x="200" y="102" width="34" height="26" rx="5" /><rect x="240" y="102" width="34" height="26" rx="5" />
+                </g>
+                <rect x="40" y="34" width="34" height="26" rx="5" fill="#a5b4fc" />
+                <rect x="160" y="34" width="34" height="26" rx="5" fill="#22d3ee" />
+                <rect x="80" y="68" width="34" height="26" rx="5" fill="#a5b4fc" />
+                <rect x="200" y="68" width="34" height="26" rx="5" fill="#a5b4fc" />
+                <rect x="120" y="102" width="34" height="26" rx="5" fill="#22d3ee" />
+              </g>
+              <g transform="translate(196 132)">
+                <rect width="170" height="58" rx="12" fill="#ffffff" />
+                <circle cx="24" cy="29" r="12" fill="#22c55e" />
+                <path d="M18 29 l4 4 l8 -8" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="46" y="25" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#1e1b4b">Reserva confirmada</text>
+                <text x="46" y="42" font-family="Fira Code, monospace" font-size="10.5" fill="#4f46e5">Sala 3 · 14h–16h</text>
+              </g>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3>WorkLab</h3>
+            <p>Sistema de reserva de espaços e recursos corporativos, com atualizações em tempo real, login social e notificações por WhatsApp e SMS.</p>
+            <div class="tags">
+              <span class="tech-tag">Next.js 14</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Supabase</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Twilio</span>
+            </div>
+            <div class="project-links">
+              <a href="https://a3worklabmodelos.vercel.app" target="_blank" rel="noopener">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/arley-chock/A3worklab" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- App de Japonês -->
+        <li class="project-card reveal">
+          <div class="project-card__image">
+            <img src="assets/projects/japones.png" alt="Tela inicial do Meu App de Japonês" width="1280" height="800" loading="lazy" />
+          </div>
+          <div class="project-card__body">
+            <h3>Meu App de Japonês</h3>
+            <p>Aprenda japonês do zero: 14 lições, tabelas de hiragana e katakana com áudio, kanji, conjugador de verbos e exercícios rápidos.</p>
+            <div class="tags">
+              <span class="tech-tag">SvelteKit</span>
+              <span class="tech-tag">Svelte 5</span>
+              <span class="tech-tag">Tailwind</span>
+              <span class="tech-tag">Vite</span>
+            </div>
+            <div class="project-links">
+              <a href="https://meuappjapones.vercel.app" target="_blank" rel="noopener">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/arley-chock/meuappjapones" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- GameStore -->
+        <li class="project-card reveal">
+          <div class="project-card__image">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração retrô com sol e grade neon">
+              <defs>
+                <linearGradient id="gs-bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#120624" />
+                  <stop offset="0.62" stop-color="#3b0a5c" />
+                  <stop offset="0.62" stop-color="#14051f" />
+                  <stop offset="1" stop-color="#14051f" />
+                </linearGradient>
+                <linearGradient id="gs-sun" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fde047" />
+                  <stop offset="1" stop-color="#ec4899" />
+                </linearGradient>
+                <clipPath id="gs-sun-clip">
+                  <rect x="0" y="0" width="400" height="140" />
+                </clipPath>
+              </defs>
+              <rect width="400" height="225" fill="url(#gs-bg)" />
+              <g clip-path="url(#gs-sun-clip)">
+                <circle cx="200" cy="120" r="62" fill="url(#gs-sun)" />
+                <g fill="#3b0a5c">
+                  <rect x="120" y="96" width="160" height="3" />
+                  <rect x="120" y="106" width="160" height="4" />
+                  <rect x="120" y="117" width="160" height="5" />
+                  <rect x="120" y="129" width="160" height="6" />
+                </g>
+              </g>
+              <g stroke="#e879f9" stroke-width="1.2" opacity="0.85">
+                <line x1="0" y1="140" x2="400" y2="140" />
+                <line x1="0" y1="150" x2="400" y2="150" />
+                <line x1="0" y1="164" x2="400" y2="164" />
+                <line x1="0" y1="184" x2="400" y2="184" />
+                <line x1="0" y1="212" x2="400" y2="212" />
+                <line x1="200" y1="140" x2="200" y2="225" />
+                <line x1="170" y1="140" x2="110" y2="225" />
+                <line x1="230" y1="140" x2="290" y2="225" />
+                <line x1="140" y1="140" x2="20" y2="225" />
+                <line x1="260" y1="140" x2="380" y2="225" />
+                <line x1="110" y1="140" x2="-70" y2="225" />
+                <line x1="290" y1="140" x2="470" y2="225" />
+              </g>
+              <text x="200" y="48" text-anchor="middle" font-family="Fira Code, monospace" font-size="26" font-weight="500" letter-spacing="6" fill="#67e8f9">GAMESTORE</text>
+              <text x="200" y="68" text-anchor="middle" font-family="Fira Code, monospace" font-size="10" letter-spacing="4" fill="#f0abfc">PRESS START</text>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3>GameStore Digital</h3>
+            <p>Loja de jogos digitais com visual retrô dos anos 80 e 90: login com JWT, carrinho com chaves de ativação, lista de desejos, avaliações e painel administrativo.</p>
+            <div class="tags">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express</span>
+              <span class="tech-tag">SQLite</span>
+              <span class="tech-tag">JWT</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/arley-chock/Gamestore-EntregaP1A3" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Navios -->
+        <li class="project-card reveal">
+          <div class="project-card__image">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de gráfico de barras sobre o mar">
+              <defs>
+                <linearGradient id="nv-bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0c4a6e" />
+                  <stop offset="1" stop-color="#082f49" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="225" fill="url(#nv-bg)" />
+              <g stroke="#ffffff" stroke-opacity="0.08">
+                <line x1="40" y1="60" x2="360" y2="60" />
+                <line x1="40" y1="100" x2="360" y2="100" />
+                <line x1="40" y1="140" x2="360" y2="140" />
+              </g>
+              <g fill="#38bdf8">
+                <rect x="52" y="120" width="22" height="58" rx="3" opacity="0.55" />
+                <rect x="90" y="96" width="22" height="82" rx="3" opacity="0.7" />
+                <rect x="128" y="108" width="22" height="70" rx="3" opacity="0.6" />
+                <rect x="166" y="70" width="22" height="108" rx="3" />
+                <rect x="204" y="88" width="22" height="90" rx="3" opacity="0.8" />
+                <rect x="242" y="112" width="22" height="66" rx="3" opacity="0.6" />
+                <rect x="280" y="128" width="22" height="50" rx="3" opacity="0.5" />
+                <rect x="318" y="104" width="22" height="74" rx="3" opacity="0.7" />
+              </g>
+              <polyline points="63,100 101,78 139,92 177,48 215,66 253,94 291,110 329,84" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round" />
+              <g fill="#fbbf24">
+                <circle cx="63" cy="100" r="3.5" /><circle cx="101" cy="78" r="3.5" /><circle cx="139" cy="92" r="3.5" /><circle cx="177" cy="48" r="4.5" /><circle cx="215" cy="66" r="3.5" /><circle cx="253" cy="94" r="3.5" /><circle cx="291" cy="110" r="3.5" /><circle cx="329" cy="84" r="3.5" />
+              </g>
+              <path d="M0 196 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V225 H0 Z" fill="#0369a1" opacity="0.6" />
+              <path d="M0 206 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V225 H0 Z" fill="#075985" />
+              <text x="40" y="34" font-family="Fira Code, monospace" font-size="11" fill="#bae6fd">cancelamentos / mês</text>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <h3>Análise de cancelamentos de navios</h3>
+            <p>Projeto de Análise de Dados e Big Data em equipe: motivos de cancelamento, rotas mais afetadas, evolução mensal e volume de contêineres, num dashboard interativo.</p>
+            <div class="tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">pandas</span>
+              <span class="tech-tag">Plotly</span>
+              <span class="tech-tag">Streamlit</span>
+            </div>
+            <div class="project-links">
+              <a href="https://hggpqvxqenlf5untxwn7c2.streamlit.app/" target="_blank" rel="noopener">Ver dashboard <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/arley-chock/A3analisededados-bigdata" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- FSW Trips -->
+        <li class="project-card reveal">
+          <div class="project-card__image">
+            <img src="assets/projects/fsw-trips.png" alt="Página inicial do FSW Trips com busca de viagens" width="1280" height="800" loading="lazy" />
+          </div>
+          <div class="project-card__body">
+            <h3>FSW Trips</h3>
+            <p>Plataforma de reservas de hotéis e viagens construída em uma semana durante a Full Stack Week, com login, reservas e pagamentos.</p>
+            <div class="tags">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">Prisma</span>
+              <span class="tech-tag">NextAuth</span>
+              <span class="tech-tag">Stripe</span>
+              <span class="tech-tag">Supabase</span>
+            </div>
+            <div class="project-links">
+              <a href="https://fsw-trips-eta.vercel.app/" target="_blank" rel="noopener">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/arley-chock/fsw-trips" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- A Nightmare After Opera -->
+        <li class="project-card reveal">
+          <div class="project-card__image">
+            <img src="assets/blue-fire-calatop-blue-fire.gif" alt="Animação de fogo azul" width="498" height="373" loading="lazy" />
+          </div>
+          <div class="project-card__body">
+            <h3>A Nightmare After Opera</h3>
+            <p>Obra literária publicada como site, feita só com HTML5, CSS3 e JavaScript puro.</p>
+            <div class="tags">
               <span class="tech-tag">HTML5</span>
               <span class="tech-tag">CSS3</span>
               <span class="tech-tag">JavaScript</span>
             </div>
-          </div>
-        </li>
-        <li>
-          <div class="image"><img src="assets/trips.png" alt="FSWtrips"/></div>
-          <div class="projects__info">
-            <h3>FSWtrips</h3>
-            <p>Aplicação de reservas de viagens com autenticação e pagamentos.</p>
             <div class="project-links">
-              <a href="https://fsw-trips-eta.vercel.app/">Visualizar projeto &rarr;</a>
-              <a href="https://github.com/arley-chock/fsw-trips">Ver no GitHub <i class="fab fa-github"></i></a>
-            </div>
-            <div class="project-tech">
-              <span class="tech-tag">Next.js</span>
-              <span class="tech-tag">Prisma</span>
-              <span class="tech-tag">Supabase</span>
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">Vercel</span>
-            </div>
-          </div>
-        </li>
-        <li>
-          <div class="image"><img src="assets/japa.png" alt="App Japonês"/></div>
-          <div class="projects__info">
-            <h3>Meu App de Japonês</h3>
-            <p>Aplicativo web para auxiliar nos estudos de japonês, com flashcards, quizzes e acompanhamento de progresso.</p>
-            <div class="project-links">
-              <a href="https://meuappjapones.vercel.app">Visualizar projeto &rarr;</a>
-              <a href="https://github.com/arley-chock/meuappjapones">Ver no GitHub <i class="fab fa-github"></i></a>
-            </div>
-            <div class="project-tech">
-              <span class="tech-tag">Svelte</span>
-              <span class="tech-tag">Tailwind</span>
-              <span class="tech-tag">TypeScript</span>
-              <span class="tech-tag">Vercel</span>
+              <a href="https://arley-chock.github.io/a-nightmare-after-opera/" target="_blank" rel="noopener">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/arley-chock/a-nightmare-after-opera" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
             </div>
           </div>
         </li>
       </ul>
+
+      <p class="projects__more">
+        <a href="https://github.com/arley-chock?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios no GitHub <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </p>
+    </section>
+
+    <!-- Atividade no GitHub -->
+    <section id="github" class="github max-width reveal" aria-labelledby="github-title">
+      <div class="github__head">
+        <div>
+          <p class="eyebrow">// github</p>
+          <h2 class="secondary-title" id="github-title">Atividade no GitHub</h2>
+          <p>O Pac-Man come meu gráfico de contribuições todo dia. Quanto mais pontos, mais código.</p>
+        </div>
+        <ul class="github__stats" aria-label="Números do perfil">
+          <li><strong data-gh="public_repos">13</strong><span>repositórios públicos</span></li>
+          <li><strong data-gh="followers">10</strong><span>seguidores</span></li>
+          <li><strong data-gh="years">5</strong><span>anos no GitHub</span></li>
+        </ul>
+      </div>
+
+      <a class="github__graph" href="https://github.com/arley-chock" target="_blank" rel="noopener" aria-label="Gráfico de contribuições de Arley no GitHub, com o Pac-Man comendo os quadrados">
+        <img class="only-light" src="https://raw.githubusercontent.com/arley-chock/arley-chock/output/pacman-contribution-graph.svg" alt="" width="1166" height="184" loading="lazy" />
+        <img class="only-dark" src="https://raw.githubusercontent.com/arley-chock/arley-chock/output/pacman-contribution-graph-dark.svg" alt="" width="1166" height="184" loading="lazy" />
+      </a>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer id="contact">
-    <div class="footer__content max-width mb-0">
-      <h2 class="tertiary-title mb-s">Vamos conversar?</h2>
-      <p class="mb-m">Ficarei feliz em saber mais sobre seus projetos.</p>
-      <div class="footer__contact mb-m">
-        <a href="mailto:nascimentoarley@gmail.com"><strong>E-mail:</strong> nascimentoarley@gmail.com</a>
-      </div>
-      <ul class="mb-l">
-        <li><a href="https://github.com/arley-chock"><img src="assets/github.svg" alt="Github"/></a></li>
-        <li><a href="https://www.linkedin.com/in/arley-do-nascimento-vinagre-3102201b4/"><img src="assets/linkedin.svg" alt="LinkedIn"/></a></li>
+  <!-- Contato -->
+  <footer id="contact" class="footer">
+    <div class="footer__content max-width reveal">
+      <p class="eyebrow">// contato</p>
+      <h2 class="secondary-title">Vamos conversar?</h2>
+      <p class="description">Ficarei feliz em saber mais sobre seus projetos, vagas ou ideias.</p>
+      <a href="mailto:nascimentoarley@gmail.com" class="btn btn-primary footer__mail">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i> nascimentoarley@gmail.com
+      </a>
+      <ul class="social-links social-links--center" aria-label="Redes sociais">
+        <li><a href="https://github.com/arley-chock" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/arley-do-nascimento-vinagre/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        <li><a href="https://www.instagram.com/ar.ley_cb/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+        <li><a href="https://www.twitch.tv/choquitobolado" target="_blank" rel="noopener" aria-label="Twitch"><i class="fa-brands fa-twitch"></i></a></li>
       </ul>
+      <p class="footer__copy">© <span id="year">2026</span> Arley do Nascimento · Feito com HTML, CSS e JavaScript</p>
     </div>
   </footer>
 
